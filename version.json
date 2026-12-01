@@ -1,14 +1,14 @@
 {
-  "version": "1.0.1",
-  "title": "Material-style update experience",
+  "version": "1.0.2",
+  "title": "Nest-inspired startup experience",
   "notes": [
     [
       "improved",
-      "Google-inspired Material design for the software update screen"
+      "Polished four-colour startup mark and welcome screen"
     ],
     [
       "improved",
-      "Clearer update status, release notes and restart actions"
+      "Refined startup progress animation and reduced-motion support"
     ]
   ]
 }

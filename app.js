@@ -162,9 +162,10 @@ function calBody(){
 }
 
 /* UPDATE LOG + UPDATER (the update is the newest files published on GitHub Pages) */
-const VERSION="1.0.2";
+const VERSION="1.0.3";
 const TAGS={new:"New",improved:"Improved",fixed:"Fixed"};
 const LOG=[
+ {v:"1.0.3",d:"Dec 2026",t:"Updated app attribution",i:[["fixed","Replaced Claude/Anthropic attribution with Ambient Display"],["improved","Locked About-screen creator credit now uses the updated config"]]},
  {v:"1.0.1",d:"Dec 2026",t:"Material-style update experience",i:[["improved","Google-inspired Material design for the software update screen"],["improved","Clearer update status, release notes and restart actions"]] },
  {v:"1.0.0",d:"Nov 2026",t:"First release",i:[["new","Google-style clock with live weather, forecast and air quality"],["new","Android TV layout with remote and D-pad control"],["new","Apps launcher with YouTube, Maps and Calendar windows"],["new","Update screen with verified settings backups"],["new","Hosted on GitHub Pages as plain HTML, CSS and JavaScript"]]}
 ];

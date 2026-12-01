@@ -162,9 +162,10 @@ function calBody(){
 }
 
 /* UPDATE LOG + UPDATER (the update is the newest files published on GitHub Pages) */
-const VERSION="1.0.0";
+const VERSION="1.0.1";
 const TAGS={new:"New",improved:"Improved",fixed:"Fixed"};
 const LOG=[
+ {v:"1.0.1",d:"Dec 2026",t:"Material-style update experience",i:[["improved","Google-inspired Material design for the software update screen"],["improved","Clearer update status, release notes and restart actions"]] },
  {v:"1.0.0",d:"Nov 2026",t:"First release",i:[["new","Google-style clock with live weather, forecast and air quality"],["new","Android TV layout with remote and D-pad control"],["new","Apps launcher with YouTube, Maps and Calendar windows"],["new","Update screen with verified settings backups"],["new","Hosted on GitHub Pages as plain HTML, CSS and JavaScript"]]}
 ];
 let U=null,upMode="check";
@@ -204,7 +205,7 @@ function checkUpd(manual){
     U={latest:m.version,title:m.title||"",notes:m.notes||[],beta:beta,jump:beta&&!inBeta(),available:avail};
     $("updBtn").classList.toggle("badge",avail);ui();devInfo();
     const t=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-    if(avail){upMode="apply";setU("new","system_update","Version "+m.version+" is ready",(m.title?m.title+" · ":"")+"You have "+VERSION,m.notes,U.jump?"Open beta build":"Install update")}
+    if(avail){upMode="apply";setU("new","system_update","Version "+m.version+" is ready",(m.title?m.title+" · ":"")+"You have "+VERSION,m.notes,U.jump?"Open beta build":"Restart and update")}
     else{upMode="check";setU("ok","check_circle","Your display is up to date","Version "+VERSION+" · Checked "+t,"","Check for updates")}
   }).catch(e=>{if(manual||upMode!=="apply"){upMode="check";setU("err","error","Couldn't check for updates",errMsg(e),"","Try again")}});
 }
@@ -228,7 +229,7 @@ async function applyUpd(){
     $("updBtn").classList.remove("badge");U=null;ui();
     const keep=$("un").innerHTML;
     upMode=jump?"go":"reload";
-    setU("ok","task_alt","Updated to "+ver,"A verified backup was saved to your Downloads folder.","",jump?"Open beta build":"Restart display");
+    setU("ok","task_alt","Updated to "+ver,"A verified backup was saved to your Downloads folder.","",jump?"Open beta build":"Restart now");
     $("un").innerHTML=keep;
   }catch(e){
     upMode="apply";setU("err","error","The update didn't finish",errMsg(e),"","Try again");draw(true);

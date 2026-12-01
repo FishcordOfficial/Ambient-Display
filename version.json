@@ -1,22 +1,14 @@
 {
-  "version": "1.0.0",
-  "title": "First release",
+  "version": "1.0.1",
+  "title": "Material-style update experience",
   "notes": [
     [
-      "new",
-      "Google-style clock with live weather and forecast"
+      "improved",
+      "Google-inspired Material design for the software update screen"
     ],
     [
-      "new",
-      "Android TV layout with remote control"
-    ],
-    [
-      "new",
-      "Apps launcher with YouTube, Maps and Calendar"
-    ],
-    [
-      "new",
-      "Update screen with verified settings backups"
+      "improved",
+      "Clearer update status, release notes and restart actions"
     ]
   ]
 }

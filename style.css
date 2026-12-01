@@ -117,3 +117,49 @@ body.tv .qr:focus{transform:none;background:rgba(255,255,255,.08);border-radius:
 body.tv .bk:focus{transform:none;background:#e8eaed;color:#202124;border-radius:16px;box-shadow:none;outline:0}body.tv .bk:focus small{color:#5f6368}
 @media(max-width:640px){.top{flex-direction:column}.fc div{min-width:48px;padding:6px 8px}.t{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* Material-style software update experience */
+#upd .upd{
+  justify-items:stretch;
+  text-align:left;
+  gap:12px;
+  padding:22px;
+  border:1px solid rgba(138,180,248,.14);
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(138,180,248,.10),rgba(32,33,36,.96) 62%);
+}
+#upd .upd>.ms{
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  padding:13px;
+  border-radius:19px;
+  background:rgba(138,180,248,.14);
+  color:#a8c7fa;
+  font-size:30px;
+}
+#upd .upd.ok>.ms{color:#81c995;background:rgba(129,201,149,.12)}
+#upd .upd.err>.ms{color:#f28b82;background:rgba(242,139,130,.12)}
+#upd .upd b{font-size:20px;letter-spacing:-.02em}
+#upd .upd small{font-size:13px;line-height:1.5}
+#upd .upd ul{display:grid;gap:9px;margin-top:4px}
+#upd .upd li{font-size:13px;line-height:1.45;color:#e8eaed}
+#upd .upd .tag{border-radius:999px;min-width:78px;padding:4px 10px}
+#upd .prog{height:4px;background:rgba(138,180,248,.16)}
+#upd .prog:after{background:#8ab4f8}
+#upd #ub{
+  min-height:48px;
+  margin-top:14px;
+  border-radius:999px;
+  background:#a8c7fa;
+  color:#062e6f;
+  font-weight:500;
+  letter-spacing:.01em;
+}
+#upd #ub:hover{background:#d3e3fd}
+#upd #ub:focus-visible{outline:2px solid #d3e3fd;outline-offset:3px}
+#upd .rel{padding:16px 10px}
+#upd .rel h3{font-size:15px}
+#upd .rel p{line-height:1.5}

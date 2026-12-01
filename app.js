@@ -162,7 +162,7 @@ function calBody(){
 }
 
 /* UPDATE LOG + UPDATER (the update is the newest files published on GitHub Pages) */
-const VERSION="1.0.1";
+const VERSION="1.0.2";
 const TAGS={new:"New",improved:"Improved",fixed:"Fixed"};
 const LOG=[
  {v:"1.0.1",d:"Dec 2026",t:"Material-style update experience",i:[["improved","Google-inspired Material design for the software update screen"],["improved","Clearer update status, release notes and restart actions"]] },

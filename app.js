@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const CFG=window.GCLOCK_CONFIG||{};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const def={fmt:"12",sec:false,mode:"photos",units:"C",city:"Trondheim",lat:63.4305,lon:10.3951,w:true,f:true,a:true,s:true,c:true,m:true,apps:[],cal:"",yt:"",hv:false,tv:"auto",dim:true,cr:true,owner:"Michael",by:"Claude (Anthropic)",lock:false,dev:false};
+const def={fmt:"12",sec:false,mode:"photos",units:"C",city:"Trondheim",lat:63.4305,lon:10.3951,w:true,f:true,a:true,s:true,c:true,m:true,apps:[],cal:"",yt:"",hv:false,tv:"auto",dim:true,cr:true,owner:"Michael",by:"Ambient Display",lock:false,dev:false};
 let S=Object.assign({},def),W=null;
 const rd=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -340,7 +340,7 @@ window.nextPhoto=function(){
 function ctl(){$("fmt").value=S.fmt;$("sec").checked=S.sec;$("mode").value=S.mode;$("units").value=S.units;$("v_w").checked=S.w;$("v_f").checked=S.f;$("v_a").checked=S.a;$("v_s").checked=S.s;$("tvm").value=S.tv;$("v_dev").checked=S.dev;$("v_dim").checked=S.dim;$("v_cr").checked=S.cr;$("own").value=S.owner;$("by").value=S.by;$("calIn").value=S.cal;$("cityIn").value=S.city;aboutUi()}
 window.save=function(){
   const a=S.a,d0=S.dev;
-  Object.assign(S,{fmt:$("fmt").value,sec:$("sec").checked,mode:$("mode").value,units:$("units").value,w:$("v_w").checked,f:$("v_f").checked,a:$("v_a").checked,s:$("v_s").checked,dev:$("v_dev").checked,tv:$("tvm").value,dim:$("v_dim").checked,cr:$("v_cr").checked,owner:$("own").value.trim()||"Michael",by:$("by").value.trim()||"Claude (Anthropic)",cal:$("calIn").value.trim()});
+  Object.assign(S,{fmt:$("fmt").value,sec:$("sec").checked,mode:$("mode").value,units:$("units").value,w:$("v_w").checked,f:$("v_f").checked,a:$("v_a").checked,s:$("v_s").checked,dev:$("v_dev").checked,tv:$("tvm").value,dim:$("v_dim").checked,cr:$("v_cr").checked,owner:$("own").value.trim()||"Michael",by:$("by").value.trim()||"Ambient Display",cal:$("calIn").value.trim()});
   wr("amb-s",S);document.body.classList.toggle("oled",S.mode==="oled");
   tick();loadWeather();if(S.dev!==d0)checkUpd(false);
 };

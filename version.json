@@ -1,14 +1,14 @@
 {
-  "version": "1.0.2",
-  "title": "Nest-inspired startup experience",
+  "version": "1.0.3",
+  "title": "Ambient Display attribution update",
   "notes": [
     [
-      "improved",
-      "Polished four-colour startup mark and welcome screen"
+      "fixed",
+      "Replaced Claude/Anthropic attribution with Ambient Display"
     ],
     [
       "improved",
-      "Refined startup progress animation and reduced-motion support"
+      "Refreshes cached app assets to apply the updated creator credit"
     ]
   ]
 }

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambient Display</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div><div class="bgl" id="p1"></div><div class="bgl" id="p2"></div><div id="shade"></div><div id="dim"></div>
+
+<div id="boot"><div class="dots"><i></i><i></i><i></i><i></i></div><div class="pbar"><b id="pb"></b></div><div id="bm">Starting</div><div class="bc" id="bc"></div></div>
+
+<div class="app">
+  <header class="top">
+    <div><div class="date" id="date"></div><div class="hello"><i></i><span id="hello"></span></div></div>
+    <button class="card now" id="now" onclick="openSheet('svc')"><span class="ms" id="wi">sunny</span><div><b id="wt">--°</b><small id="wd">Loading weather</small></div></button>
+  </header>
+  <main class="mid" id="mid"><div class="clock" id="clock">--:--</div><div class="chips" id="chips"></div></main>
+  <footer class="bot">
+    <div class="card fc" id="fc"></div>
+    <div class="card bar">
+      <button class="t" onclick="openSheet('app')" title="Apps"><span class="ms">apps</span></button>
+      <button class="t" onclick="openSheet('tmr')" title="Timer"><span class="ms">timer</span></button>
+      <button class="t" onclick="openSheet('alm')" title="Alarm"><span class="ms">alarm</span></button>
+      <button class="t" onclick="nextPhoto()" title="Next photo"><span class="ms">image</span></button>
+      <button class="t" onclick="fs()" title="Fullscreen"><span class="ms">fullscreen</span></button>
+      <button class="t" onclick="openSheet('svc')" title="Services"><span class="ms">widgets</span></button>
+      <button class="t" onclick="openSheet('set')" title="Settings"><span class="ms">settings</span></button>
+      <button class="t" id="updBtn" onclick="openSheet('upd')" title="Updates"><span class="ms">system_update</span></button>
+    </div>
+  </footer>
+</div>
+
+<button id="credit" onclick="openSheet('abt')" title="About"></button>
+<div id="aw"><div class="awh"><i id="awi"><span class="ms"></span></i><b id="awt"></b><button class="t" title="Open full site" onclick="awOpen()"><span class="ms">open_in_new</span></button><button class="t" id="awx" title="Close" onclick="closeWin()"><span class="ms">close</span></button></div><div id="awb"></div></div>
+<div class="scrim" id="scrim" onclick="closeSheets()"></div>
+
+<section class="sheet" id="svc">
+  <h2>Services <button class="t" onclick="closeSheets()"><span class="ms">close</span></button></h2>
+  <div class="fld"><label>Location</label>
+    <div class="pair"><input type="text" id="cityIn" placeholder="Search city" onkeydown="if(event.key==='Enter')findCity()"><button class="t" style="background:var(--pri);color:#062e6f;flex:none" onclick="findCity()"><span class="ms">search</span></button></div>
+    <div class="sub" id="locMsg" style="text-align:left;margin-top:6px"></div></div>
+  <div class="row"><span class="ms">partly_cloudy_day</span><div>Weather<small id="st_w">Waiting</small></div><input class="sw" type="checkbox" id="v_w" onchange="save()"></div>
+  <div class="row"><span class="ms">calendar_view_week</span><div>5-day forecast<small>Highs and lows</small></div><input class="sw" type="checkbox" id="v_f" onchange="save()"></div>
+  <div class="row"><span class="ms">air</span><div>Air quality<small id="st_a">European AQI</small></div><input class="sw" type="checkbox" id="v_a" onchange="save()"></div>
+  <div class="row"><span class="ms">wb_twilight</span><div>Sunrise &amp; sunset<small>Local times</small></div><input class="sw" type="checkbox" id="v_s" onchange="save()"></div>
+  <div class="fld"><label>Google Calendar address (used by the Calendar app)</label><input type="text" id="calIn" placeholder="you@gmail.com or calendar ID" onchange="save()"></div>
+  <button class="btn alt" onclick="loadWeather(true)">Refresh now</button>
+</section>
+
+<section class="sheet" id="set">
+  <h2>Settings <button class="t" onclick="closeSheets()"><span class="ms">close</span></button></h2>
+  <div class="row"><div>Time format</div><select class="s" id="fmt" onchange="save()"><option value="12">12-hour</option><option value="24">24-hour</option></select></div>
+  <div class="row"><div>Show seconds</div><input class="sw" type="checkbox" id="sec" onchange="save()"></div>
+  <div class="row"><div>Background</div><select class="s" id="mode" onchange="save()"><option value="photos">Photos</option><option value="oled">OLED black</option></select></div>
+  <div class="row"><div>Temperature</div><select class="s" id="units" onchange="save()"><option value="C">Celsius</option><option value="F">Fahrenheit</option></select></div>
+  <div class="row"><div>TV interface<small>Remote-friendly layout</small></div><select class="s" id="tvm" onchange="save()"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></div>
+  <div class="row"><div>Night dimming<small>Dims the screen 23:00 to 06:00</small></div><input class="sw" type="checkbox" id="v_dim" onchange="save()"></div>
+  <div class="row"><div>Developer mode<small>Beta updates and tools. Beta builds may be unstable.</small></div><input class="sw" type="checkbox" id="v_dev" onchange="save()"></div>
+  <button class="btn" onclick="openSheet('abt')">About &amp; credits</button>
+  <button class="btn alt" onclick="reset()">Reset settings</button>
+</section>
+
+<section class="sheet" id="abt">
+  <h2>About <button class="t" onclick="closeSheets()"><span class="ms">close</span></button></h2>
+  <div class="sub" id="lk" style="text-align:left;display:none;margin-bottom:8px">Locked by the owner. It can only be changed in config.js.</div>
+  <div class="fld"><label>Owner</label><input type="text" id="own" onchange="save()"></div>
+  <div class="fld"><label>Made by</label><input type="text" id="by" onchange="save()"></div>
+  <div class="row"><div>Show credit on screen<small>A small line at the bottom</small></div><input class="sw" type="checkbox" id="v_cr" onchange="save()"></div>
+  <div class="sub" style="text-align:left;margin-top:14px">Built with plain HTML, CSS and JavaScript on GitHub Pages. Weather by Open-Meteo.<br><span id="ver"></span></div>
+</section>
+
+<section class="sheet" id="upd">
+  <h2>Updates <button class="t" onclick="closeSheets()"><span class="ms">close</span></button></h2>
+  <div class="upd ok" id="ucard"><span class="ms" id="uic">check_circle</span><b id="ut">Not checked yet</b><small id="us"></small><ul id="un"></ul><div class="prog" id="up"></div></div>
+  <div class="sub" id="dv" style="text-align:left;display:none;margin:0 0 10px;line-height:1.6"></div>
+  <button class="btn" id="ub" onclick="updAction()">Check for updates</button>
+  <h2 style="margin:24px 0 8px;font-size:18px">Backups</h2>
+  <div class="sub" id="bkm" style="text-align:left;margin-bottom:6px">Backups are saved as a file on this device (your Downloads folder).</div>
+  <div id="bks"></div>
+  <div class="pair"><button class="btn alt" id="bkb" onclick="makeBackup()">Back up now</button><button class="btn alt" onclick="document.getElementById('bkf').click()">Restore from file</button></div><input type="file" id="bkf" accept=".json,application/json" hidden onchange="restoreFile(this)">
+  <h2 style="margin-top:24px">What's new</h2>
+  <div id="log"></div>
+</section>
+
+<section class="sheet" id="app">
+  <h2>Apps <button class="t" onclick="closeSheets()"><span class="ms">close</span></button></h2>
+  <div class="sub" style="text-align:left;margin-bottom:12px">YouTube and Maps open right here. Other apps open in their own window.</div>
+  <div class="grid" id="apps"></div>
+  <h2 style="margin-top:22px;font-size:16px">Add your own</h2>
+  <div class="fld"><input type="text" id="an" placeholder="Name"></div>
+  <div class="fld"><input type="text" id="au" placeholder="Web address, e.g. netflix.com"></div>
+  <div class="sub" id="am" style="text-align:left"></div>
+  <div class="pair"><button class="btn" onclick="addApp()">Add app</button><button class="btn alt" onclick="clearApps()">Clear mine</button></div>
+</section>
+
+<section class="sheet" id="tmr">
+  <h2>Timer <button class="t" onclick="closeSheets()"><span class="ms">close</span></button></h2>
+  <select id="tm" onchange="resetTimer()"><option value="25">Focus · 25 min</option><option value="5">Short break · 5 min</option><option value="15">Long break · 15 min</option><option value="c">Custom</option></select>
+  <div class="fld" id="cf" style="display:none"><label>Minutes</label><input type="number" id="cm" value="10" min="1"></div>
+  <div class="big" id="td">25:00</div><div class="sub" id="ts">Ready</div>
+  <div class="pair"><button class="btn" id="tb" onclick="toggleTimer()">Start</button><button class="btn alt" onclick="resetTimer()">Reset</button></div>
+</section>
+
+<section class="sheet" id="alm">
+  <h2>Alarm <button class="t" onclick="closeSheets()"><span class="ms">close</span></button></h2>
+  <div class="fld"><label>Wake me at</label><input type="time" id="at"></div>
+  <div class="sub" id="as">No active alarm</div>
+  <div class="pair"><button class="btn" onclick="setAlarm()">Set alarm</button><button class="btn alt" onclick="cancelAlarm()">Cancel</button></div>
+</section>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

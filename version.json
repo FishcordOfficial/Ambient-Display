@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "title": "First release",
+  "notes": [
+    [
+      "new",
+      "Google-style clock with live weather and forecast"
+    ],
+    [
+      "new",
+      "Android TV layout with remote control"
+    ],
+    [
+      "new",
+      "Apps launcher with YouTube, Maps and Calendar"
+    ],
+    [
+      "new",
+      "Update screen with verified settings backups"
+    ]
+  ]
+}

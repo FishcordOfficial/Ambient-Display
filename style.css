@@ -163,3 +163,19 @@ body.tv .bk:focus{transform:none;background:#e8eaed;color:#202124;border-radius:
 #upd .rel{padding:16px 10px}
 #upd .rel h3{font-size:15px}
 #upd .rel p{line-height:1.5}
+
+/* 1.0.2 — Nest-inspired startup polish */
+#boot{background:radial-gradient(ellipse at 50% 42%,#30343b 0%,#202124 58%,#17181b 100%);gap:22px}
+.boot-brand{display:flex;align-items:center;gap:12px;margin-bottom:8px;color:#e8eaed;font-size:clamp(19px,3vw,24px);font-weight:500;letter-spacing:-.035em}
+.boot-mark{width:34px;height:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;transform:rotate(-8deg)}
+.boot-mark i{display:block;border-radius:50%}
+.boot-mark i:nth-child(1){background:var(--b);border-radius:100% 35% 35% 35%}
+.boot-mark i:nth-child(2){background:var(--r);border-radius:35% 100% 35% 35%}
+.boot-mark i:nth-child(3){background:var(--y);border-radius:35% 35% 35% 100%}
+.boot-mark i:nth-child(4){background:var(--g);border-radius:35% 35% 100% 35%}
+#boot .dots{gap:11px;height:24px}
+#boot .dots i{width:12px;height:12px;box-shadow:0 0 18px currentColor}
+#boot .pbar{width:174px;height:3px;background:rgba(232,234,237,.13)}
+#boot #bm{font-size:13px;letter-spacing:.01em;color:#bdc1c6}
+#boot .bc{font-size:11px;color:#80868b;letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){#boot .dots i{animation:none}#boot,#boot.out{transition:none}}
